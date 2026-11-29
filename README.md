@@ -1,4 +1,3 @@
-[![OpenRepos](https://img.shields.io/endpoint?url=https://openrepos.org/status/codepath.sourcepage.io.json&style=flat-square)](https://codepath.sourcepage.io/)
 # CodePath
 
 CodePath is a mobile-first coding-learning app built as a single-page HTML application. It presents guided lessons and practice in a compact, game-like learning path.
