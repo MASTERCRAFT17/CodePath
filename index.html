@@ -200,6 +200,21 @@ textarea:focus{outline:0}
 .toast{position:fixed;left:18px;right:18px;bottom:96px;max-width:444px;margin:auto;padding:12px 14px;background:var(--y);color:#000;border:3px solid var(--bd);box-shadow:4px 4px 0 var(--sh);font-weight:800;display:none;z-index:70}.toast.on{display:block}
 .rec{display:inline-block;background:var(--y);color:#000;border:2px solid var(--bd);padding:1px 6px;margin-bottom:4px;font-size:calc(10px*var(--ts))}
 .ach>div:last-child{min-width:0}.ach b,.ach small{overflow-wrap:anywhere}
+.mq{height:42px;margin:16px 0 18px;border:3px solid var(--bd);box-shadow:4px 4px 0 var(--sh);background:#FFFF00;color:#000;overflow:hidden;display:flex;align-items:center;cursor:pointer;white-space:nowrap;font:700 calc(13px*var(--ts)) var(--mono);letter-spacing:.08em}
+.mq-t{display:inline-flex;flex:none;animation:mqm 30s linear infinite}
+.mq-t span{padding-right:40px}
+@keyframes mqm{to{transform:translateX(-50%)}}
+.pso{padding:22px 18px;text-align:left}
+.pso h3{margin:10px 0 8px;font-size:calc(28px*var(--ts));font-weight:800;line-height:1.1}
+.pso p{margin:0 0 20px;font-size:calc(16px*var(--ts));line-height:1.5}
+.gbtn{background:#fff!important;color:#000!important;display:flex;align-items:center;justify-content:center;gap:12px}
+.gbtn svg{width:24px;height:24px;flex:none}
+.pl{display:block;margin-top:16px;font-size:calc(13px*var(--ts));color:var(--mut);text-align:center}
+.acc{padding:16px;display:flex;flex-direction:column;gap:12px}
+.syn{font-size:calc(13px*var(--ts));letter-spacing:.04em;min-height:1.2em}
+.btn.k{background:#000;color:#fff}.btn.y{background:#FFFF00;color:#000}
+.acc .note{margin:2px 0 0;font-size:calc(13px*var(--ts));color:var(--mut);line-height:1.5}
+.pg2{font-size:calc(14px*var(--ts));color:var(--mut);font-weight:500;margin-top:2px;overflow-wrap:anywhere}
 .rm *,.rm *::before,.rm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 </style>
 </head>
@@ -207,6 +222,7 @@ textarea:focus{outline:0}
 <div class="app">
  <div class="scr on" id="home">
   <div class="hd"><div class="lg">CodePath</div><button class="bx sb" id="gear"></button></div>
+  <div class="mq" id="mq" role="button" tabindex="0" aria-label="Sign in to save your progress" style="display:none"><div class="mq-t" id="mqt"></div></div>
   <div class="bx sc" id="sc"></div>
   <div class="sec"><b>COURSES</b></div>
   <div id="course-list"></div>
@@ -214,10 +230,15 @@ textarea:focus{outline:0}
  </div>
  <div class="scr" id="prof">
   <div class="ph"><h2>Profile</h2></div>
-  <div class="bx pcd"><div class="pav" id="pav"></div><div style="flex:1;min-width:0"><b id="pn"></b><div class="ptg" id="pt"></div></div></div>
-  <div class="g3" id="ps" style="margin-top:20px"></div>
-  <div class="sec"><b>ACHIEVEMENTS</b><span id="ac"></span></div>
-  <div class="ag" id="ag"></div>
+  <div class="bx pso" id="pout" style="display:none"><div class="m">NOT SIGNED IN</div><h3>Save your progress</h3><p>Sign in with Google to keep your streak, XP and badges, and pick up where you left off on any phone.</p><button class="btn gbtn" id="gin"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>SIGN IN WITH GOOGLE</button><a class="pl" href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></div>
+  <div id="pin">
+   <div class="bx pcd"><div class="pav" id="pav"></div><div style="flex:1;min-width:0"><b id="pn"></b><div class="pg2" id="pgn"></div><div class="ptg" id="pt"></div></div></div>
+   <div class="g3" id="ps" style="margin-top:20px"></div>
+   <div class="sec"><b>ACHIEVEMENTS</b><span id="ac"></span></div>
+   <div class="ag" id="ag"></div>
+   <div class="sec"><b>ACCOUNT</b></div>
+   <div class="bx acc"><div class="syn m" id="syn"></div><button class="btn y" id="syncb">SYNC NOW</button><button class="btn k" id="sout">SIGN OUT</button><button class="btn" id="cdel">DELETE MY CLOUD DATA</button><p class="note">Your Google account ID, name and progress are stored in Firebase (Mumbai). <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p></div>
+  </div>
  </div>
  <div class="scr" id="set">
   <div class="ph"><button class="bx sb" id="sbk"></button><h2>Settings</h2></div>
@@ -611,7 +632,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const K='codepath2';
 let S={name:'Coder',xp:0,days:[],prog:0,ip:0,pp:0,dxp:{},uq:{},iuq:{},puq:{},lt:{},tc:0,ach:{},rem:{on:false,t:'18:00',last:''}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}cloudDirty()};
 const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const TD=()=>dk(new Date());
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -1244,7 +1265,7 @@ const SOON=[
 [lg('<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M6.5 7c4 1 8.5 4.5 11 9.5"/><path d="M7 7.5c.5 3.5 3.5 6.2 7 7.2"/><path d="M17.5 16.5c-1.2 1-2.5 1.4-4 1.5"/>'),'Swift'],
 [lg('<path d="M5 6c0-1.7 3-3 7-3s7 1.3 7 3-3 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3 3 7 3s7-1.3 7-3"/>'),'SQL'],
 [lg('<circle cx="6" cy="5.5" r="2.3"/><circle cx="6" cy="18.5" r="2.3"/><circle cx="18" cy="9" r="2.3"/><path d="M6 7.8v8.4M18 11.3c0 3-2 4-5 4H9"/>'),'Git']];
-function home(){
+function home(){mqUI();
   const sk2=streak(),dn=S.days.includes(TD()),wk=week();
   renderStreak(sk2,dn,wk);
   $('#xp2').innerHTML=I.bolt+'<b>'+S.xp+'</b> <span class="m">XP</span>';
@@ -1261,8 +1282,11 @@ function home(){
   $('#lk').innerHTML='<div class="sec"><b>COMING SOON</b><span>'+SOON.length+' courses</span></div>'+SOON.map(([t,n])=>`<div class="pc"><div class="pi">${t}</div><div><span class="cs m">COMING SOON</span><b>${n}</b><small>${I.lock}Not available yet</small></div></div>`).join('');
 }
 function prof(){
+  if(!authIn()){$('#pout').style.display='';$('#pin').style.display='none';return}
+  $('#pout').style.display='none';$('#pin').style.display='';
   $('#ag').innerHTML=achGrid();$('#ac').textContent=Object.keys(S.ach).length+'/'+ACHS.length;
-  $('#pav').innerHTML=`<img src="${PFP}" alt="">`;$('#pn').textContent=S.name;
+  {const cs=cpUser?{n:cpUser.displayName||'',p:cpUser.photoURL||''}:(cpCached()||{n:'',p:''}),im=new Image();im.alt='';im.referrerPolicy='no-referrer';im.onerror=()=>{im.onerror=null;im.src=PFP};im.src=cs.p||PFP;$('#pav').replaceChildren(im);$('#pgn').textContent=cs.n}
+  $('#pn').textContent=S.name;synUI();
   {const lv=S.level?S.level[0].toUpperCase()+S.level.slice(1):'',f=S.days.length?[...S.days].sort()[0]:'',sn=f?new Date(f+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
   $('#pt').innerHTML=(lv?`<span class="y">${lv}</span>`:'')+`<span class="bl">${Object.keys(S.ach).length}/${ACHS.length} badges</span>`+(sn&&sn!=='Invalid Date'?`<small>Learning since ${sn}</small>`:'<small>Finish a lesson to start your journey</small>')}
   $('#ps').innerHTML=`<div class="bx bl">${I.target}<b>${Math.min(S.prog,TOTAL)+Math.min(S.ip,COURSES.intro.LS.length)+Math.min(S.pp,COURSES.py.LS.length)}</b><span class="m">LESSONS</span></div><div class="bx r">${I.flame}<b>${streak()}</b><span class="m">DAY STREAK</span></div>`;
@@ -1380,7 +1404,7 @@ function theme(d){document.body.classList.toggle('dk',d);try{localStorage.setIte
 $$('#tsg button').forEach(b=>b.onclick=()=>theme(b.dataset.m==='d'));
 function editName(){const n=prompt('Your name',S.name);if(n&&n.trim()){S.name=n.trim().slice(0,16);save();home();prof();$('#rn').textContent=S.name}}
 $('#ren').onclick=editName;
-$('#rst').onclick=()=>{if(confirm('Reset all progress?')){S={name:S.name,level:S.level,onboarded:S.onboarded,xp:0,days:[],prog:0,ip:0,pp:0,dxp:{},uq:{},iuq:{},puq:{},lt:{},tc:0,ach:{},rem:S.rem};save();home();road();prof()}};
+$('#rst').onclick=()=>{if(confirm(authIn()?'Reset all progress? This also resets your saved cloud progress.':'Reset all progress?')){S={name:S.name,level:S.level,onboarded:S.onboarded,xp:0,days:[],prog:0,ip:0,pp:0,dxp:{},uq:{},iuq:{},puq:{},lt:{},tc:0,ach:{},rem:S.rem};save();cloudWrite();home();road();prof()}};
 $$('.nv').forEach(b=>b.onclick=()=>{snd('tap');show(b.dataset.t)});
 $('#sfxb').onclick=()=>{SFX=!SFX;try{localStorage.setItem('codepath2s',SFX?'1':'0')}catch(e){}$('#sfxl').textContent=SFX?'ON':'OFF';snd('toggle')};
 $('#sfxl').textContent=SFX?'ON':'OFF';
@@ -1395,6 +1419,110 @@ $$('#tss button').forEach(b=>b.onclick=()=>{ACC.ts=+b.dataset.s;accApply();snd('
 $('#rmb').onclick=()=>{ACC.rm=!document.body.classList.contains('rm');accApply();snd('toggle')};
 accApply();
 document.addEventListener('input',e=>{if(e.target.id==='ta')snd('key')});
+
+/* ---- Account: Google sign-in and cloud save (Firebase) ---- */
+var FBV='13.1.0',FBCFG={apiKey:"AIzaSyDol3xjlLuP1T7z1RP6xbrGjOyG2JQDl6o",authDomain:"codepath-afc99.firebaseapp.com",projectId:"codepath-afc99",storageBucket:"codepath-afc99.firebasestorage.app",messagingSenderId:"126081172680",appId:"1:126081172680:web:2898690756106e334451fd"};
+var fbm=null,fbp=null,cAuth=null,cDb=null,cpUser=null,cpSyncing=false,cpTimer=null,cpSyn='',cpErr='',cpLast=0,cpPulled=0;
+var cpSK='cp_signed',cpUK='cp_user',CP_KEYS=['name','level','onboarded','xp','days','prog','ip','pp','dxp','uq','iuq','puq','lt','tc','ach'];
+var cpIAB=/FBAN|FBAV|Instagram|Line\/|Snapchat|MicroMessenger|; wv\)|WebView/i.test(navigator.userAgent);
+function cpGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function cpSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function cpDel(k){try{localStorage.removeItem(k)}catch(e){}}
+function cpCached(){try{const u=JSON.parse(cpGet(cpUK)||'null');return u?{n:u.n||'',p:u.p||''}:null}catch(e){return null}}
+function authIn(){return !!cpUser||cpGet(cpSK)==='1'}
+function mqUI(){const m=$('#mq');if(m)m.style.display=(!authIn()&&S.onboarded)?'':'none'}
+function authUI(){mqUI();if($('#prof').classList.contains('on'))prof()}
+function cpPack(){const o={};CP_KEYS.forEach(k=>{o[k]=S[k]});return o}
+function cpNum(v){return typeof v==='number'&&isFinite(v)?v:0}
+function cpMx(a,b){const o={};for(const k of new Set([...Object.keys(a||{}),...Object.keys(b||{})]))o[k]=Math.max(cpNum(a&&a[k]),cpNum(b&&b[k]));return o}
+function cpMerge(a,b){
+  const o={};
+  o.name=(b.name&&b.name!=='Coder')?String(b.name).slice(0,16):(a.name||'Coder');
+  o.level=b.level||a.level;
+  o.onboarded=(a.onboarded||b.onboarded)?1:0;
+  ['xp','prog','ip','pp','tc'].forEach(k=>{o[k]=Math.max(cpNum(a[k]),cpNum(b[k]))});
+  o.days=[...new Set([...(a.days||[]),...(b.days||[])])].filter(x=>typeof x==='string').sort();
+  ['dxp','uq','iuq','puq'].forEach(k=>{o[k]=cpMx(a[k],b[k])});
+  o.lt={};for(const k of new Set([...Object.keys(a.lt||{}),...Object.keys(b.lt||{})])){const x=(a.lt||{})[k],y=(b.lt||{})[k];o.lt[k]=(x&&y)?Math.min(x,y):(x||y)}
+  o.ach={};for(const k of new Set([...Object.keys(a.ach||{}),...Object.keys(b.ach||{})])){const x=(a.ach||{})[k],y=(b.ach||{})[k];o.ach[k]=(x&&y)?(String(x)<String(y)?x:y):(x||y)}
+  return o}
+function cpApply(m){CP_KEYS.forEach(k=>{if(m[k]!==undefined)S[k]=m[k]})}
+function cpAgo(){if(!cpLast)return '';const s=Math.round((Date.now()-cpLast)/1000);return s<10?'JUST NOW':s<60?s+' SECONDS AGO':Math.round(s/60)+' MIN AGO'}
+function synUI(){const el=$('#syn');if(!el)return;
+  el.textContent=cpSyn==='saving'?'SAVING...':cpSyn==='saved'?('SAVED '+cpAgo()).trim():cpSyn==='offline'?'OFFLINE. WILL SAVE WHEN YOU ARE BACK ONLINE.':cpSyn==='error'?(cpErr==='permission-denied'?'SAVE BLOCKED BY THE DATABASE RULES.':"COULDN'T SAVE. TAP SYNC NOW."):''}
+function setSyn(s,e){cpSyn=s;cpErr=(e&&e.code)||'';if(e)console.warn('CodePath sync:',e);synUI()}
+setInterval(synUI,15000);
+function fbLoad(){
+  if(fbp)return fbp;
+  fbp=(async()=>{
+    const b='https://www.gstatic.com/firebasejs/'+FBV+'/';
+    const [app,auth,fs]=await Promise.all([import(b+'firebase-app.js'),import(b+'firebase-auth.js'),import(b+'firebase-firestore.js')]);
+    const a=app.initializeApp(FBCFG);fbm={auth,fs};cAuth=auth.getAuth(a);cDb=fs.getFirestore(a);
+    auth.onAuthStateChanged(cAuth,onUser);
+    return fbm})();
+  fbp.catch(()=>{fbp=null});
+  return fbp}
+async function onUser(u){
+  if(u){cpUser=u;cpSet(cpSK,'1');cpSet(cpUK,JSON.stringify({n:u.displayName||'',p:u.photoURL||''}));authUI();await cloudSync()}
+  else{cpUser=null;cpDel(cpSK);cpDel(cpUK);authUI()}
+}
+async function cloudSync(){
+  if(!cpUser||!fbm)return;cpSyncing=true;setSyn('saving');
+  try{
+    const ref=fbm.fs.doc(cDb,'users',cpUser.uid),snap=await fbm.fs.getDoc(ref);
+    if(snap.exists()){let c={};try{c=JSON.parse(snap.data().progress||'{}')}catch(e){}
+      cpApply(cpMerge(cpPack(),c));try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+    await cloudWrite();
+    if(S.onboarded&&typeof OB!=='undefined')OB.classList.remove('show');
+    home();prof();
+  }catch(e){setSyn('error',e)}finally{cpSyncing=false}
+}
+async function cloudWrite(){
+  if(!cpUser||!fbm)return;
+  if(!navigator.onLine){setSyn('offline');return}
+  setSyn('saving');
+  try{
+    await Promise.race([fbm.fs.setDoc(fbm.fs.doc(cDb,'users',cpUser.uid),{v:1,progress:JSON.stringify(cpPack()),name:String(S.name||'').slice(0,40),gname:String(cpUser.displayName||'').slice(0,80),updatedAt:fbm.fs.serverTimestamp()}),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),10000))]);
+    cpLast=Date.now();setSyn('saved')
+  }catch(e){setSyn('error',e)}
+}
+function cloudDirty(){if(!cpUser||cpSyncing)return;clearTimeout(cpTimer);cpTimer=setTimeout(cloudWrite,2000)}
+async function cloudPull(){if(!cpUser||!fbm||cpSyncing||!navigator.onLine||Date.now()-cpPulled<60000)return;cpPulled=Date.now();await cloudSync()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)cloudPull()});
+window.addEventListener('online',()=>{if(cpUser)cloudWrite()});
+async function signIn(){
+  if(cpIAB){toast('Open CodePath in Chrome or Safari to sign in with Google.');return}
+  const b=$('#gin');b.disabled=true;
+  try{const f=await fbLoad();await f.auth.signInWithPopup(cAuth,new f.auth.GoogleAuthProvider());snd('win')}
+  catch(e){const c=(e&&e.code)||'';
+    toast(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request'?'Sign-in cancelled.':c==='auth/popup-blocked'?'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.':c==='auth/unauthorized-domain'?'This web address is not allowed for sign-in yet.':(c==='auth/network-request-failed'||!navigator.onLine)?'No internet connection. Try again when you are online.':'Could not sign in. Please try again.')}
+  finally{b.disabled=false}
+}
+async function signOutNow(){
+  if(!confirm('Sign out? Your progress stays saved in your account. It will be removed from this phone.'))return;
+  try{await cloudWrite()}catch(e){}
+  if(cpSyn!=='saved'&&!confirm("Your latest progress couldn't be saved to your account. Signing out now would lose it. Sign out anyway?"))return;
+  try{if(fbm)await fbm.auth.signOut(cAuth)}catch(e){}
+  cpDel(K);cpDel(cpSK);cpDel(cpUK);location.reload()
+}
+async function deleteCloud(){
+  if(!confirm('Delete your cloud data? This erases your saved progress from your account and signs you out. Progress on this phone is kept.'))return;
+  try{
+    const f=await fbLoad();
+    if(!cpUser)throw new Error('not signed in');
+    await f.fs.deleteDoc(f.fs.doc(cDb,'users',cpUser.uid));
+    await f.auth.signOut(cAuth);
+    cpUser=null;cpDel(cpSK);cpDel(cpUK);authUI();toast('Your cloud data was deleted.')
+  }catch(e){toast("Couldn't delete your cloud data. Check your connection and try again.")}
+}
+$('#gin').onclick=signIn;
+$('#sout').onclick=signOutNow;
+$('#cdel').onclick=deleteCloud;
+$('#syncb').onclick=async()=>{try{await fbLoad();if(cpUser)await cloudSync();else toast('Not signed in.')}catch(e){toast("Can't reach the server right now.")}};
+$('#mq').onclick=()=>show('prof');
+$('#mq').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show('prof')}};
+{const t='SIGN UP TO SAVE YOUR PROGRESS  /  KEEP YOUR STREAK ON EVERY PHONE  /  TAP TO SIGN IN  /  ';$('#mqt').innerHTML=Array(8).fill('<span>'+t+'</span>').join('')}
+if(cpGet(cpSK)==='1')fbLoad().catch(()=>{});
 home();
 
 function remUI(){$('#reml').textContent=S.rem.on?'ON':'OFF';$('#remi').value=S.rem.t;$('#remt').style.display=S.rem.on?'':'none'}
